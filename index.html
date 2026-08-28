@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123c4a">
+  <meta name="description" content="Личный полевой путеводитель по западному Криту из Тавронитиса">
+  <title>Западный Крит — полевой журнал</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#catalog">К списку</a>
+
+  <header class="masthead">
+    <div class="masthead__top shell">
+      <a class="wordmark" href="#top" aria-label="Западный Крит, в начало">
+        <span class="wordmark__mark" aria-hidden="true">K</span>
+        <span><strong>Западный Крит</strong><small>полевой журнал · из Тавронитиса</small></span>
+      </a>
+      <button class="icon-button" id="openDataTools" type="button" aria-label="Экспорт и импорт данных" title="Экспорт и импорт">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3"/></svg>
+      </button>
+    </div>
+
+    <div class="hero shell" id="top">
+      <div class="hero__copy">
+        <p class="eyebrow" id="editionLabel">Личная экспедиция · 2026</p>
+        <h1>Море, камень<br><i>и один хороший день.</i></h1>
+        <p class="hero__intro" id="guideIntro">Проверенные места, честная практика и маршруты, из которых легко выбрать день по погоде и настроению.</p>
+      </div>
+      <div class="compass" aria-hidden="true"><span>N</span><b>✶</b><small>35.529° N<br>23.822° E</small></div>
+    </div>
+
+    <div class="stats-strip shell" aria-label="Прогресс путешествия">
+      <div><strong id="totalCount">0</strong><span>в журнале</span></div>
+      <div><strong id="plannedCount">0</strong><span>в планах</span></div>
+      <div><strong id="visitedCount">0</strong><span>посещено</span></div>
+      <button class="morning-trigger" id="openChecklist" type="button"><span aria-hidden="true">☀</span> Проверить утром</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="sticky-nav-wrap">
+      <nav class="section-tabs shell" aria-label="Разделы путеводителя">
+        <button class="section-tab is-active" type="button" data-view="places" aria-current="page">Места <span id="placesTabCount">0</span></button>
+        <button class="section-tab" type="button" data-view="food">Еда <span id="foodTabCount">0</span></button>
+        <button class="section-tab" type="button" data-view="events">События <span id="eventsTabCount">0</span></button>
+        <button class="section-tab" type="button" data-view="routes">Маршруты <span id="routesTabCount">0</span></button>
+      </nav>
+    </div>
+
+    <section class="catalog shell" id="catalog" aria-labelledby="catalogTitle">
+      <div class="catalog__heading">
+        <div>
+          <p class="eyebrow" id="resultKicker">Атлас мест</p>
+          <h2 id="catalogTitle">Что зовёт сегодня?</h2>
+        </div>
+        <p class="result-count" id="resultCount" aria-live="polite">0 вариантов</p>
+      </div>
+
+      <div class="toolbar" role="search">
+        <label class="search-box">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+          <span class="sr-only">Поиск по путеводителю</span>
+          <input id="searchInput" type="search" placeholder="Место, вкус, настроение…" autocomplete="off">
+        </label>
+        <button class="filter-button" id="filterToggle" type="button" aria-expanded="false" aria-controls="filterPanel">
+          Фильтры <span id="activeFilterCount" hidden>0</span>
+        </button>
+        <label class="sort-box"><span class="sr-only">Сортировка</span><select id="sortSelect">
+          <option value="recommended">Сначала рекомендуемые</option>
+          <option value="nearby">Сначала ближние</option>
+          <option value="name">По названию</option>
+          <option value="unvisited">Сначала новые</option>
+        </select></label>
+      </div>
+
+      <div class="filter-panel" id="filterPanel" hidden>
+        <div class="filter-grid">
+          <label>Категория<select id="categoryFilter"><option value="">Все категории</option></select></label>
+          <label>Приоритет<select id="priorityFilter"><option value="">Любой</option><option value="1">Главное</option><option value="2">Сильный вариант</option><option value="3">По пути</option></select></label>
+          <label>До места<select id="driveFilter"><option value="">Любое время</option><option value="30">до 30 минут</option><option value="60">до 1 часа</option><option value="90">до 1,5 часов</option><option value="120">до 2 часов</option></select></label>
+          <label id="difficultyField"><span id="difficultyLabel">Сложность</span><select id="difficultyFilter"><option value="">Любая</option></select></label>
+          <label>Тег<select id="tagFilter"><option value="">Любой</option></select></label>
+        </div>
+        <div class="toggle-row">
+          <label class="switch" id="hiddenGemField"><input id="hiddenGemFilter" type="checkbox"><span></span> Только тихие находки</label>
+          <label class="switch"><input id="hideVisited" type="checkbox"><span></span> Скрыть посещённые</label>
+          <button class="text-button" id="resetFilters" type="button">Сбросить всё</button>
+        </div>
+      </div>
+
+      <div class="active-chips" id="activeChips" aria-label="Активные фильтры"></div>
+      <div class="card-grid" id="cardGrid"></div>
+
+      <div class="empty-state" id="emptyState" hidden>
+        <span aria-hidden="true">∿</span>
+        <h3>На этой тропе пока пусто</h3>
+        <p id="emptyMessage">Измените поиск или снимите часть фильтров.</p>
+        <button class="button button--ink" id="emptyReset" type="button">Показать всё</button>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="detail-dialog" id="detailDialog" aria-labelledby="detailTitle">
+    <div class="dialog-sheet">
+      <button class="dialog-close" id="closeDetail" type="button" aria-label="Закрыть">×</button>
+      <div id="detailContent"></div>
+    </div>
+  </dialog>
+
+  <dialog class="utility-dialog" id="checklistDialog" aria-labelledby="checklistTitle">
+    <div class="utility-sheet">
+      <button class="dialog-close" data-close-dialog type="button" aria-label="Закрыть">×</button>
+      <p class="eyebrow">Перед выездом</p>
+      <h2 id="checklistTitle">Утренний чек-лист</h2>
+      <p>Две минуты сейчас могут спасти целый день на дороге.</p>
+      <div class="morning-list" id="morningList"></div>
+      <div class="dialog-actions"><button class="text-button" id="resetChecklist" type="button">Сбросить отметки</button><button class="button button--sea" data-close-dialog type="button">Готово</button></div>
+    </div>
+  </dialog>
+
+  <dialog class="utility-dialog" id="dataDialog" aria-labelledby="dataTitle">
+    <div class="utility-sheet">
+      <button class="dialog-close" data-close-dialog type="button" aria-label="Закрыть">×</button>
+      <p class="eyebrow">Ваши отметки</p>
+      <h2 id="dataTitle">Перенести журнал</h2>
+      <p>Скачайте статусы, заметки и чек-лист или восстановите их на другом устройстве.</p>
+      <div class="data-actions">
+        <button class="button button--sea" id="exportData" type="button">Скачать JSON</button>
+        <label class="button button--outline" for="importFile">Выбрать JSON</label>
+        <input class="sr-only" id="importFile" type="file" accept="application/json,.json">
+      </div>
+      <p class="form-status" id="importStatus" aria-live="polite"></p>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <div class="shell"><p><strong>Западный Крит</strong><br>Личный журнал, а не обещание погоды.</p><p id="researchStamp">Проверяйте часы, ветер и состояние дорог перед выездом.</p></div>
+  </footer>
+
+  <script src="./data/guide-data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

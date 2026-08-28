@@ -1,0 +1,19 @@
+{
+  "name": "Западный Крит — полевой журнал",
+  "short_name": "Западный Крит",
+  "description": "Личный путеводитель по западному Криту из Тавронитиса",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f2ead8",
+  "theme_color": "#123c4a",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

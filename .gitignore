@@ -1,0 +1,7 @@
+_deleted_backup/
+.firecrawl/
+artifacts/
+.DS_Store
+Thumbs.db
+*.log
+western-crete-journal-*.json
