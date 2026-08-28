@@ -141,6 +141,8 @@ img { max-width: 100%; }
 .status-button[data-status="planned"] { color: white; background: var(--olive); border-color: var(--olive); }
 .status-button[data-status="visited"] { color: white; background: var(--sea-bright); border-color: var(--sea-bright); }
 .details-button { padding: 10px 12px; border: 0; color: var(--terracotta); background: transparent; font-weight: 800; }
+.map-button { padding: 10px 6px; color: var(--sea-bright); font-size: 11px; font-weight: 800; text-decoration: none; white-space: nowrap; }
+.stop-list a { color: var(--sea-bright); text-underline-offset: 3px; }
 .route-card .card-media { background: var(--sea); color: var(--paper-light); }
 .route-map { display: grid; place-items: center; height: 100%; min-height: 230px; padding: 30px; background: radial-gradient(circle at center, rgba(255,255,255,.08), transparent 55%), repeating-radial-gradient(circle at center, transparent 0 29px, rgba(255,255,255,.05) 30px); }
 .route-map span { display: grid; place-items: center; width: 120px; height: 120px; border: 1px solid rgba(255,255,255,.32); border-radius: 50%; font-family: var(--display); font-size: 55px; }
@@ -192,6 +194,12 @@ dialog::backdrop { background: rgba(12,31,34,.76); backdrop-filter: blur(5px); }
 .status-picker button[aria-pressed="true"] { color: white; background: var(--olive); }
 .note-label { display: block; margin-top: 22px; color: var(--ink-soft); font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; }
 .note-label textarea { display: block; width: 100%; min-height: 110px; margin-top: 7px; padding: 12px; border: 1px solid var(--line); color: var(--ink); background: white; resize: vertical; text-transform: none; letter-spacing: 0; font-weight: 400; }
+.route-stops ol { display: grid; gap: 8px; padding-left: 24px; }
+.route-stops li { padding-left: 4px; }
+.route-stops a { display: flex; justify-content: space-between; gap: 14px; padding: 10px 12px; border: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.route-stops a:hover { border-color: var(--sea-bright); color: var(--sea-bright); }
+.route-stops small { color: var(--sea-bright); font-weight: 800; white-space: nowrap; }
+.route-note { color: var(--terracotta); font-size: 13px; }
 .detail-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 25px; }
 
 .utility-dialog { width: min(570px, calc(100% - 24px)); max-width: none; }

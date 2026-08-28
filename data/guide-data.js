@@ -60,7 +60,7 @@ window.GUIDE_DATA = {
         { label: "Отзывы путешественников", url: "https://www.tripadvisor.com/Attraction_Review-g1028265-d1549927-Reviews-Balos_Lagoon-Kissamos_Chania_Prefecture_Crete.html" }
       ],
       image: {
-        url: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Aerial_view_of_Balos_Beach_and_Lagoon_on_Crete%2C_Greece.jpg/960px-Aerial_view_of_Balos_Beach_and_Lagoon_on_Crete%2C_Greece.jpg",
+        url: "./assets/media/place-balos-gramvousa.jpg",
         sourceUrl: "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Balos_Beach_and_Lagoon_on_Crete,_Greece.jpg",
         author: "dronepicr",
         license: "CC BY 2.0",
@@ -93,7 +93,7 @@ window.GUIDE_DATA = {
         { label: "Пляжи Фаласарны", url: "https://visitfalassarna.com/beaches/" },
         { label: "Обсуждение ветра 2026", url: "https://www.reddit.com/r/cretetravel/comments/1ui907z/crete_itinerary_advice_balos_vs_falassarna/" }
       ],
-      image: { url: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Falassarna_-_Kr%C3%A9ta_-_panoramio.jpg/960px-Falassarna_-_Kr%C3%A9ta_-_panoramio.jpg", sourceUrl: "https://commons.wikimedia.org/wiki/File:Falassarna_-_Kr%C3%A9ta_-_panoramio.jpg", author: "Pavel Špindler", license: "CC BY 3.0", label: "Побережье Фаласарны" }
+      image: { url: "./assets/media/place-falassarna.jpg", sourceUrl: "https://commons.wikimedia.org/wiki/File:Falassarna_-_Kr%C3%A9ta_-_panoramio.jpg", author: "Pavel Špindler", license: "CC BY 3.0", label: "Побережье Фаласарны" }
     },
     {
       id: "kedrodasos",
@@ -121,7 +121,7 @@ window.GUIDE_DATA = {
         { label: "Tripadvisor", url: "https://www.tripadvisor.com/Attraction_Review-g1028265-d2665186-Reviews-Kedrodasos_Beach-Kissamos_Chania_Prefecture_Crete.html" },
         { label: "Reddit", url: "https://www.reddit.com/r/cretetravel/comments/1rkf1tz/crete_recommendations_quiet_authentic_area/" }
       ],
-      image: { url: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Aerial_view_of_Kedrodasos_beach_on_Crete%2C_Greece.jpg/960px-Aerial_view_of_Kedrodasos_beach_on_Crete%2C_Greece.jpg", sourceUrl: "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Kedrodasos_beach_on_Crete,_Greece.jpg", author: "dronepicr", license: "CC BY 2.0", label: "Дикий берег Кедродасоса" }
+      image: { url: "./assets/media/place-kedrodasos.jpg", sourceUrl: "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Kedrodasos_beach_on_Crete,_Greece.jpg", author: "dronepicr", license: "CC BY 2.0", label: "Дикий берег Кедродасоса" }
     },
     {
       id: "elafonisi",
@@ -149,7 +149,7 @@ window.GUIDE_DATA = {
         { label: "Visit Greece", url: "https://www.visitgreece.gr/experiences/beaches/exotic-beaches-of-chania/" },
         { label: "Практика парковки 2026", url: "https://www.reddit.com/r/cretetravel/comments/1tlaj7e/elafonissi_parking_scam/" }
       ],
-      image: { url: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/ELA_-_Pink_sand_beach_at_Elafonisi%2C_Crete%2C_Greece%2C_2015.jpg/960px-ELA_-_Pink_sand_beach_at_Elafonisi%2C_Crete%2C_Greece%2C_2015.jpg", sourceUrl: "https://commons.wikimedia.org/wiki/File:ELA_-_Pink_sand_beach_at_Elafonisi,_Crete,_Greece,_2015.jpg", author: "Josep M. Gracia", license: "CC BY-SA 4.0", label: "Пляж Элафониси" }
+      image: { url: "./assets/media/place-elafonisi.jpg", sourceUrl: "https://commons.wikimedia.org/wiki/File:ELA_-_Pink_sand_beach_at_Elafonisi,_Crete,_Greece,_2015.jpg", author: "Josep M. Gracia", license: "CC BY-SA 4.0", label: "Пляж Элафониси" }
     },
     {
       id: "deliana-gorge",
@@ -205,7 +205,7 @@ window.GUIDE_DATA = {
         { label: "Cretan Beaches", url: "https://www.cretanbeaches.com/en/gorges-and-canyons-in-crete/west-crete-gorges-chania/sirikari-gorge" },
         { label: "Отзывы", url: "https://www.tripadvisor.com/Attraction_Review-g1028265-d12886550-Reviews-Sirikari_Gorge_Polyrrinia_Trail-Kissamos_Chania_Prefecture_Crete.html" }
       ],
-      image: { url: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Sirikari_Gorge_05.jpg/960px-Sirikari_Gorge_05.jpg", sourceUrl: "https://commons.wikimedia.org/wiki/File:Sirikari_Gorge_05.jpg", author: "Tomisti", license: "CC BY-SA 4.0", label: "Ущелье Сирикари" }
+      image: { url: "./assets/media/place-sirikari-gorge.jpg", sourceUrl: "https://commons.wikimedia.org/wiki/File:Sirikari_Gorge_05.jpg", author: "Tomisti", license: "CC BY-SA 4.0", label: "Ущелье Сирикари" }
     },
     {
       id: "agia-irini-gorge",
@@ -233,7 +233,7 @@ window.GUIDE_DATA = {
         { label: "UNESCO Sites in Crete", url: "https://www.unescositesincrete.gr/en/simeia-endiaferontos/agia-irini-gorge/" },
         { label: "Отзывы", url: "https://www.tripadvisor.com/Attraction_Review-g1924328-d274200-Reviews-Agia_Irini_Gorge-Sougia_Chania_Prefecture_Crete.html" }
       ],
-      image: { url: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Agia_Eirini_Gorge.jpg/960px-Agia_Eirini_Gorge.jpg", sourceUrl: "https://commons.wikimedia.org/wiki/File:Agia_Eirini_Gorge.jpg", author: "Przemek Pietrak", license: "CC BY-SA 3.0", label: "Ущелье Агия-Ирини" }
+      image: { url: "./assets/media/place-agia-irini-gorge.jpg", sourceUrl: "https://commons.wikimedia.org/wiki/File:Agia_Eirini_Gorge.jpg", author: "Przemek Pietrak", license: "CC BY-SA 3.0", label: "Ущелье Агия-Ирини" }
     },
     {
       id: "samaria-gorge",
@@ -262,7 +262,7 @@ window.GUIDE_DATA = {
         { label: "KTEL", url: "https://www.e-ktel.com/en/samaria-gorge-en" },
         { label: "ANENDYK", url: "https://anendyk.gr/" }
       ],
-      image: { url: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/%CE%A6%CE%B1%CF%81%CE%AC%CE%B3%CE%B3%CE%B9_%CF%84%CE%B7%CF%82_%CE%A3%CE%B1%CE%BC%CE%B1%CF%81%CE%B9%CE%AC%CF%82_%CE%B1%CF%80%CF%8C_%CF%84%CE%BF_%CE%9E%CF%85%CE%BB%CF%8C%CF%83%CE%BA%CE%B1%CE%BB%CE%BF_3703.JPG/960px-%CE%A6%CE%B1%CF%81%CE%AC%CE%B3%CE%B3%CE%B9_%CF%84%CE%B7%CF%82_%CE%A3%CE%B1%CE%BC%CE%B1%CF%81%CE%B9%CE%AC%CF%82_%CE%B1%CF%80%CF%8C_%CF%84%CE%BF_%CE%9E%CF%85%CE%BB%CF%8C%CF%83%CE%BA%CE%B1%CE%BB%CE%BF_3703.JPG", sourceUrl: "https://commons.wikimedia.org/wiki/File:%CE%A6%CE%B1%CF%81%CE%AC%CE%B3%CE%B3%CE%B9_%CF%84%CE%B7%CF%82_%CE%A3%CE%B1%CE%BC%CE%B1%CF%81%CE%B9%CE%AC%CF%82_%CE%B1%CF%80%CF%8C_%CF%84%CE%BF_%CE%9E%CF%85%CE%BB%CF%8C%CF%83%CE%BA%CE%B1%CE%BB%CE%BF_3703.JPG", author: "C messier", license: "CC BY-SA 4.0", label: "Самарийское ущелье от Ксилоскало" }
+      image: { url: "./assets/media/place-samaria-gorge.jpg", sourceUrl: "https://commons.wikimedia.org/wiki/File:%CE%A6%CE%B1%CF%81%CE%AC%CE%B3%CE%B3%CE%B9_%CF%84%CE%B7%CF%82_%CE%A3%CE%B1%CE%BC%CE%B1%CF%81%CE%B9%CE%AC%CF%82_%CE%B1%CF%80%CF%8C_%CF%84%CE%BF_%CE%9E%CF%85%CE%BB%CF%8C%CF%83%CE%BA%CE%B1%CE%BB%CE%BF_3703.JPG", author: "C messier", license: "CC BY-SA 4.0", label: "Самарийское ущелье от Ксилоскало" }
     },
     {
       id: "imbros-gorge",
@@ -373,7 +373,7 @@ window.GUIDE_DATA = {
         { label: "Официальный сайт", url: "https://www.botanical-park.com/" },
         { label: "Отзывы 2026", url: "https://www.tripadvisor.com/Attraction_Review-g9609283-d2017699-Reviews-Botanical_Garden_Of_Crete-Fournes_Chania_Prefecture_Crete.html" }
       ],
-      image: { url: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Botanical_Park_of_Crete_kz01.jpg/960px-Botanical_Park_of_Crete_kz01.jpg", sourceUrl: "https://commons.wikimedia.org/wiki/File:Botanical_Park_of_Crete_kz01.jpg", author: "Krzysztof Ziarnek, Kenraiz", license: "CC BY-SA 4.0", label: "Ботанический парк Крита" }
+      image: { url: "./assets/media/place-botanical-park.jpg", sourceUrl: "https://commons.wikimedia.org/wiki/File:Botanical_Park_of_Crete_kz01.jpg", author: "Krzysztof Ziarnek, Kenraiz", license: "CC BY-SA 4.0", label: "Ботанический парк Крита" }
     },
     {
       id: "theriso-zourva-meskla",
@@ -428,7 +428,7 @@ window.GUIDE_DATA = {
         { label: "Natura 2000: орнитологический гид", url: "https://natura2000.crete.gov.gr/fileadmin/printmaterial/pdf_Gia%20Periferia_Ornith%20ENG/05_Ornithologikos_ENG_Odigos_Small_WEB.pdf" },
         { label: "Натуралистический отчёт", url: "https://www.naturalist.co.uk/pdf/cretes-spring-birds-and-flowers-tour-report-apr-2022.pdf" }
       ],
-      image: { url: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/%CE%9B%CE%AF%CE%BC%CE%BD%CE%B7_%CE%91%CE%B3%CE%B9%CE%AC%CF%82_1503.jpg/960px-%CE%9B%CE%AF%CE%BC%CE%BD%CE%B7_%CE%91%CE%B3%CE%B9%CE%AC%CF%82_1503.jpg", sourceUrl: "https://commons.wikimedia.org/wiki/File:%CE%9B%CE%AF%CE%BC%CE%BD%CE%B7_%CE%91%CE%B3%CE%B9%CE%AC%CF%82_1503.jpg", author: "C messier", license: "CC BY-SA 4.0", label: "Озеро Агья" }
+      image: { url: "./assets/media/place-agia-lake.jpg", sourceUrl: "https://commons.wikimedia.org/wiki/File:%CE%9B%CE%AF%CE%BC%CE%BD%CE%B7_%CE%91%CE%B3%CE%B9%CE%AC%CF%82_1503.jpg", author: "C messier", license: "CC BY-SA 4.0", label: "Озеро Агья" }
     },
     {
       id: "afrata-beach",
@@ -540,7 +540,7 @@ window.GUIDE_DATA = {
         { label: "Tripadvisor", url: "https://www.tripadvisor.ie/Attraction_Review-g1175544-d1756829-Reviews-Lissos-Sougia_Chania_Prefecture_Crete.html" },
         { label: "Лодка, опыт 2026", url: "https://www.reddit.com/r/cretetravel/comments/1uwa01t/hike_from_sougia_to_lissos_boat_back/" }
       ],
-      image: { url: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Lissos_south_end_of_valley_and_bay_from_NE_%281992%29.jpg/960px-Lissos_south_end_of_valley_and_bay_from_NE_%281992%29.jpg", sourceUrl: "https://commons.wikimedia.org/wiki/File:Lissos_south_end_of_valley_and_bay_from_NE_(1992).jpg", author: "Mark Landon", license: "CC BY 4.0", label: "Долина и бухта Лиссоса" }
+      image: { url: "./assets/media/place-ancient-lissos.jpg", sourceUrl: "https://commons.wikimedia.org/wiki/File:Lissos_south_end_of_valley_and_bay_from_NE_(1992).jpg", author: "Mark Landon", license: "CC BY 4.0", label: "Долина и бухта Лиссоса" }
     },
     {
       id: "paleochora",
@@ -568,7 +568,7 @@ window.GUIDE_DATA = {
         { label: "Городская информация", url: "https://www.cityofpaleochora.gr/index2.php?do_pdf=1&id=16&option=com_content" },
         { label: "Visit Chania: Палеохора", url: "https://visitchania.gr/en/places-to-visit/paleochora/" }
       ],
-      image: { url: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Western_beach_of_Palaiochora.jpg/960px-Western_beach_of_Palaiochora.jpg", sourceUrl: "https://commons.wikimedia.org/wiki/File:Western_beach_of_Palaiochora.jpg", author: "Holger Adams", license: "CC BY-SA 4.0", label: "Западный пляж Палеохоры" }
+      image: { url: "./assets/media/place-paleochora.jpg", sourceUrl: "https://commons.wikimedia.org/wiki/File:Western_beach_of_Palaiochora.jpg", author: "Holger Adams", license: "CC BY-SA 4.0", label: "Западный пляж Палеохоры" }
     },
     {
       id: "loutro",
@@ -624,7 +624,7 @@ window.GUIDE_DATA = {
         { label: "Муниципальный Park & Ride", url: "https://www.chania.gr/ta-chania-mou/parkchania/parkride/parknridechania/" },
         { label: "Отзывы", url: "https://www.tripadvisor.com.au/Attraction_Review-g189415-d25173113-Reviews-Chania_Old_Town-Chania_Town_Chania_Prefecture_Crete.html" }
       ],
-      image: { url: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Harbor%2C_Venetian_shipyards_and_Lighthouse_in_Chania._Crete%2C_Greece.jpg/960px-Harbor%2C_Venetian_shipyards_and_Lighthouse_in_Chania._Crete%2C_Greece.jpg", sourceUrl: "https://commons.wikimedia.org/wiki/File:Harbor,_Venetian_shipyards_and_Lighthouse_in_Chania._Crete,_Greece.jpg", author: "Ввласенко", license: "CC BY-SA 3.0", label: "Гавань, верфи и маяк Ханьи" }
+      image: { url: "./assets/media/place-chania-old-town.jpg", sourceUrl: "https://commons.wikimedia.org/wiki/File:Harbor,_Venetian_shipyards_and_Lighthouse_in_Chania._Crete,_Greece.jpg", author: "Ввласенко", license: "CC BY-SA 3.0", label: "Гавань, верфи и маяк Ханьи" }
     },
     {
       id: "chania-archaeological-museum",
@@ -652,7 +652,7 @@ window.GUIDE_DATA = {
         { label: "Сайт музея", url: "https://amch.gr/en/plan-your-visit/" },
         { label: "Отзывы", url: "https://www.tripadvisor.com/Attraction_Review-g189415-d24061426-Reviews-Archaeological_Museum_of_Chania-Chania_Town_Chania_Prefecture_Crete.html" }
       ],
-      image: { url: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Archaeological_Museum_of_Chania_079.jpg/960px-Archaeological_Museum_of_Chania_079.jpg", sourceUrl: "https://commons.wikimedia.org/wiki/File:Archaeological_Museum_of_Chania_079.jpg", author: "Tomisti", license: "CC BY-SA 4.0", label: "Экспозиция Археологического музея Ханьи" }
+      image: { url: "./assets/media/place-chania-archaeological-museum.jpg", sourceUrl: "https://commons.wikimedia.org/wiki/File:Archaeological_Museum_of_Chania_079.jpg", author: "Tomisti", license: "CC BY-SA 4.0", label: "Экспозиция Археологического музея Ханьи" }
     },
     {
       id: "ancient-aptera",
@@ -680,7 +680,7 @@ window.GUIDE_DATA = {
         { label: "Hellenic Heritage", url: "https://www.hh.gr/en/destinations/aptera/" },
         { label: "Отзывы", url: "https://wanderlog.com/place/details/151058/sito-archeologico-di-aptera" }
       ],
-      image: { url: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Aptera_Theater_26.jpg/960px-Aptera_Theater_26.jpg", sourceUrl: "https://commons.wikimedia.org/wiki/File:Aptera_Theater_26.jpg", author: "Olaf Tausch", license: "CC BY 3.0", label: "Театр древней Аптеры" }
+      image: { url: "./assets/media/place-ancient-aptera.jpg", sourceUrl: "https://commons.wikimedia.org/wiki/File:Aptera_Theater_26.jpg", author: "Olaf Tausch", license: "CC BY 3.0", label: "Театр древней Аптеры" }
     },
     {
       id: "polyrrhenia",
@@ -708,7 +708,7 @@ window.GUIDE_DATA = {
         { label: "AllTrails", url: "https://www.alltrails.com/trail/greece/crete/e4-kissamos-to-polyrrinia" },
         { label: "Историческая справка", url: "https://en.wikipedia.org/wiki/Polyrrhenia" }
       ],
-      image: { url: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Crete_Polyrrhenia_R05.jpg/960px-Crete_Polyrrhenia_R05.jpg", sourceUrl: "https://commons.wikimedia.org/wiki/File:Crete_Polyrrhenia_R05.jpg", author: "Marc Ryckaert (MJJR)", license: "CC BY 3.0", label: "Руины Полирринии" }
+      image: { url: "./assets/media/place-polyrrhenia.jpg", sourceUrl: "https://commons.wikimedia.org/wiki/File:Crete_Polyrrhenia_R05.jpg", author: "Marc Ryckaert (MJJR)", license: "CC BY 3.0", label: "Руины Полирринии" }
     },
     {
       id: "rokka",
@@ -849,7 +849,7 @@ window.GUIDE_DATA = {
         { label: "Explore Chania", url: "https://explorechania.gr/wp-content/uploads/2024/04/Explore-Chania-Guide.pdf" },
         { label: "Отзывы об убежище", url: "https://www.tripadvisor.com/Attraction_Review-g635605-d6713773-Reviews-War_Shelter_of_Platanias-Platanias_Chania_Prefecture_Crete.html" }
       ],
-      image: { url: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/German_military_cemetery_in_Maleme._Crete%2C_Greece.jpg/960px-German_military_cemetery_in_Maleme._Crete%2C_Greece.jpg", sourceUrl: "https://commons.wikimedia.org/wiki/File:German_military_cemetery_in_Maleme._Crete,_Greece.jpg", author: "Ввласенко", license: "CC BY-SA 3.0", label: "Мемориальное кладбище в Малеме; музей на фото не показан" }
+      image: { url: "./assets/media/place-battle-of-crete-cluster.jpg", sourceUrl: "https://commons.wikimedia.org/wiki/File:German_military_cemetery_in_Maleme._Crete,_Greece.jpg", author: "Ввласенко", license: "CC BY-SA 3.0", label: "Мемориальное кладбище в Малеме; музей на фото не показан" }
     },
     {
       id: "vouves-biolea",
@@ -878,7 +878,7 @@ window.GUIDE_DATA = {
         { label: "Biolea: тур", url: "https://biolea.gr/tour/olive-oil-guided-tour-tasting/" },
         { label: "Biolea: ресторан", url: "https://biolea.gr/restaurant/" }
       ],
-      image: { url: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Olive_tree_of_Vouves_2021-10-16.jpg/960px-Olive_tree_of_Vouves_2021-10-16.jpg", sourceUrl: "https://commons.wikimedia.org/wiki/File:Olive_tree_of_Vouves_2021-10-16.jpg", author: "Alexey Komarov", license: "CC BY-SA 4.0", label: "Монументальное оливковое дерево Вувеса" }
+      image: { url: "./assets/media/place-vouves-biolea.jpg", sourceUrl: "https://commons.wikimedia.org/wiki/File:Olive_tree_of_Vouves_2021-10-16.jpg", author: "Alexey Komarov", license: "CC BY-SA 4.0", label: "Монументальное оливковое дерево Вувеса" }
     }
   ],
 

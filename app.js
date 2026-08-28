@@ -38,7 +38,8 @@
     const normalizeItem = (item, type, index) => {
       const id = String(item.id || item.slug || `${type}-${index + 1}`);
       const driveValue = item.driveMinutes ?? item.driveTimeMinutes ?? item.logistics?.driveMinutes ?? item.travel?.minutes;
-      const images = asArray(item.images?.length ? item.images : item.image).map((image) => typeof image === "string" ? { src: image, alt: item.nameRu || item.name || item.title || "", credit: "", creditUrl: "" } : {
+      const supplementalImages = window.GUIDE_MEDIA?.[`${type}:${id}`];
+      const images = asArray(item.images?.length ? item.images : (item.image || supplementalImages)).map((image) => typeof image === "string" ? { src: image, alt: item.nameRu || item.name || item.title || "", credit: "", creditUrl: "" } : {
         src: image.src || image.url || image.path || "",
         alt: image.alt || item.nameRu || item.name || item.title || "",
         credit: [image.credit || image.author || image.attribution, image.label, image.license].filter(Boolean).join(" · "),
@@ -101,9 +102,21 @@
     const places = asArray(raw.places).map((item, i) => normalizeItem(item, "places", i));
     const food = asArray(raw.food).map((item, i) => normalizeItem(item, "food", i));
     const events = asArray(raw.events).map((item, i) => normalizeItem(item, "events", i));
+    const geoById = new Map([...places, ...food, ...events].map((item) => [item.id, item]));
     const routes = asArray(raw.routes).map((item, i) => normalizeItem(item, "routes", i));
-    const nameById = new Map([...places, ...food].map((item) => [item.id, item.name]));
-    routes.forEach((route) => { route.stops = route.stops.map((stop) => nameById.get(stop) || stop); });
+    routes.forEach((route) => {
+      route.stopLinks = route.stops.map((stopId) => {
+        const stop = geoById.get(stopId);
+        return {
+          id: stopId,
+          name: stop?.name || stopId,
+          mapUrl: stop?.mapUrl || "",
+          mapQuery: mapQueryFromUrl(stop?.mapUrl, [stop?.name, stop?.area || stop?.venue].filter(Boolean).join(", "))
+        };
+      });
+      route.stops = route.stopLinks.map((stop) => stop.name);
+      if (!route.mapUrl && route.id !== "one-big-gorge") route.mapUrl = makeRouteMapUrl(route.stopLinks);
+    });
     const checklistSource = Array.isArray(raw.checklists) ? raw.checklists : raw.checklists?.morning || raw.checklists?.items || [];
     const checklist = asArray(checklistSource).map((item, i) => typeof item === "string" ? { id: `check-${i + 1}`, label: item, detail: "", url: "" } : {
       id: String(item.id || `check-${i + 1}`),
@@ -112,6 +125,29 @@
       url: item.url || item.link || ""
     });
     return { meta: raw.meta || {}, places, food, events, routes, checklist };
+  }
+
+  function mapQueryFromUrl(mapUrl, fallback) {
+    if (!mapUrl) return fallback || "";
+    try {
+      const url = new URL(mapUrl, window.location.href);
+      return url.searchParams.get("destination") || url.searchParams.get("query") || url.searchParams.get("q") || fallback || "";
+    } catch (_) {
+      return fallback || "";
+    }
+  }
+
+  function makeRouteMapUrl(stopLinks) {
+    const waypoints = stopLinks.map((stop) => stop.mapQuery || stop.name).filter(Boolean);
+    if (!waypoints.length) return "";
+    const params = new URLSearchParams({
+      api: "1",
+      origin: "Tavronitis, Crete",
+      destination: "Tavronitis, Crete",
+      travelmode: "driving",
+      waypoints: waypoints.join("|")
+    });
+    return "https://www.google.com/maps/dir/?" + params.toString();
   }
 
   function asArray(value) { return value == null ? [] : Array.isArray(value) ? value : [value]; }
@@ -276,9 +312,9 @@
         <div class="card-overline">${facts.map((fact) => `<span>${escapeHtml(fact)}</span>`).join("")}</div>
         <h3>${escapeHtml(item.name)}${item.nameEn ? `<span>${escapeHtml(item.nameEn)}</span>` : ""}</h3>
         ${item.summary ? `<p class="card-summary">${escapeHtml(item.summary)}</p>` : ""}
-        ${item._type === "routes" && item.stops.length ? `<ol class="stop-list">${item.stops.slice(0, 4).map((stop) => `<li>${escapeHtml(stop)}</li>`).join("")}</ol>` : ""}
+        ${item._type === "routes" && item.stops.length ? `<ol class="stop-list">${item.stops.slice(0, 4).map((stop, stopIndex) => { const stopMap = safeUrl(item.stopLinks?.[stopIndex]?.mapUrl); return `<li>${stopMap ? `<a href="${escapeAttr(stopMap)}" target="_blank" rel="noopener noreferrer">${escapeHtml(stop)} ↗</a>` : escapeHtml(stop)}</li>`; }).join("")}</ol>` : ""}
         ${item.tags.length ? `<div class="card-tags">${item.tags.slice(0, 3).map((tag) => `<span>${escapeHtml(tag)}</span>`).join("")}</div>` : ""}
-        <div class="card-actions"><button class="status-button" type="button" data-action="cycle-status" data-status="${escapeAttr(status)}" aria-label="Статус: ${escapeAttr(STATUS_LABELS[status])}. Изменить">${escapeHtml(STATUS_LABELS[status])}</button><button class="details-button" type="button" data-action="details" aria-label="Подробнее о ${escapeAttr(item.name)}">Подробнее →</button></div>
+        <div class="card-actions"><button class="status-button" type="button" data-action="cycle-status" data-status="${escapeAttr(status)}" aria-label="Статус: ${escapeAttr(STATUS_LABELS[status])}. Изменить">${escapeHtml(STATUS_LABELS[status])}</button>${safeUrl(item.mapUrl) ? `<a class="map-button" href="${escapeAttr(safeUrl(item.mapUrl))}" target="_blank" rel="noopener noreferrer">${item._type === "routes" ? "Маршрут" : "Карта"} ↗</a>` : ""}<button class="details-button" type="button" data-action="details" aria-label="Подробнее о ${escapeAttr(item.name)}">Подробнее →</button></div>
       </div>
     </article>`;
   }
@@ -354,14 +390,14 @@
         ${item.images.length > 1 ? `<div class="detail-gallery">${item.images.slice(1).map((galleryImage) => `<figure>${renderImage(galleryImage, item.name)}</figure>`).join("")}</div>` : ""}
         ${item.description && item.description !== item.summary ? `<section class="detail-section"><h3>Зачем ехать</h3><p>${escapeHtml(item.description)}</p></section>` : ""}
         ${item.highlights.length ? `<section class="detail-section"><h3>Что здесь особенно хорошо</h3>${list(item.highlights)}</section>` : ""}
-        ${item.stops.length ? `<section class="detail-section"><h3>Порядок дня</h3><ol>${item.stops.map((stop) => `<li>${escapeHtml(stop)}</li>`).join("")}</ol></section>` : ""}
+        ${item.stops.length ? `<section class="detail-section route-stops"><h3>Порядок дня</h3><ol>${item.stops.map((stop, stopIndex) => { const stopMap = safeUrl(item.stopLinks?.[stopIndex]?.mapUrl); return `<li>${stopMap ? `<a href="${escapeAttr(stopMap)}" target="_blank" rel="noopener noreferrer"><span>${escapeHtml(stop)}</span><small>Google Maps ↗</small></a>` : escapeHtml(stop)}</li>`; }).join("")}</ol>${item.id === "one-big-gorge" ? `<p class="route-note">Самария и Имброс — альтернативы, а не точки одного дня. Выберите одно ущелье и откройте его карту выше.</p>` : ""}</section>` : ""}
         ${item.practical.length || item.hours || item.booking || item.bestTime || item.visitDuration || item.venue ? `<section class="detail-section"><h3>Практика</h3>${list([item._type === "events" && `Статус афиши: ${eventConfirmationLabel(item.confirmation)}`, item.venue && `Место: ${item.venue}`, item.hours && `Часы: ${item.hours}`, item.bestTime && `Лучшее время: ${item.bestTime}`, item.visitDuration && `На месте: ${item.visitDuration}`, item.booking && `${item.bookingRequired ? "Нужно заранее" : "Бронирование"}: ${item.booking}`, ...item.practical].filter(Boolean))}</section>` : ""}
         ${item.warnings.length ? `<section class="detail-section warning-box"><h3>Обратите внимание</h3>${list(item.warnings)}</section>` : ""}
         ${item.sources.length ? `<section class="detail-section"><h3>Проверенные источники</h3><div class="source-list">${item.sources.map((source) => `<a href="${escapeAttr(safeUrl(source.url))}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.label)} ↗</a>`).join("")}</div></section>` : ""}
         <section class="detail-section"><h3>Моя отметка</h3><div class="status-picker">${Object.entries(STATUS_LABELS).map(([key, label]) => `<button type="button" data-set-status="${key}" data-key="${escapeAttr(item._key)}" aria-pressed="${status === key}">${label}</button>`).join("")}</div>
           <label class="note-label">Личная заметка<textarea data-note-for="${escapeAttr(item._key)}" placeholder="Что запомнить, заказать или взять с собой…">${escapeHtml(saved.notes[item._key] || "")}</textarea></label>
         </section>
-        <div class="detail-links">${safeUrl(item.mapUrl) ? `<a class="button button--sea" href="${escapeAttr(safeUrl(item.mapUrl))}" target="_blank" rel="noopener noreferrer">Открыть карту</a>` : ""}${advanceUrl ? `<a class="button button--outline" href="${escapeAttr(advanceUrl)}" target="_blank" rel="noopener noreferrer">${item.bookingLabel || (item.bookingUrl ? (item._type === "events" ? "Билеты" : "Бронирование") : "Проверить заранее")}</a>` : ""}${item.sources[0] ? `<a class="button button--outline" href="${escapeAttr(safeUrl(item.sources[0].url))}" target="_blank" rel="noopener noreferrer">Источник</a>` : ""}</div>
+        <div class="detail-links">${safeUrl(item.mapUrl) ? `<a class="button button--sea" href="${escapeAttr(safeUrl(item.mapUrl))}" target="_blank" rel="noopener noreferrer">${item._type === "routes" ? "Маршрут целиком в Google Maps" : "Место в Google Maps"}</a>` : ""}${advanceUrl ? `<a class="button button--outline" href="${escapeAttr(advanceUrl)}" target="_blank" rel="noopener noreferrer">${item.bookingLabel || (item.bookingUrl ? (item._type === "events" ? "Билеты" : "Бронирование") : "Проверить заранее")}</a>` : ""}${item.sources[0] ? `<a class="button button--outline" href="${escapeAttr(safeUrl(item.sources[0].url))}" target="_blank" rel="noopener noreferrer">Источник</a>` : ""}</div>
       </div>`;
     dom.detailDialog.showModal();
   }
