@@ -9,6 +9,7 @@
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./planning.css">
 </head>
 <body>
   <a class="skip-link" href="#catalog">К списку</a>
@@ -19,7 +20,7 @@
         <span class="wordmark__mark" aria-hidden="true">K</span>
         <span><strong>Западный Крит</strong><small>полевой журнал · из Тавронитиса</small></span>
       </a>
-      <button class="icon-button" id="openDataTools" type="button" aria-label="Экспорт и импорт данных" title="Экспорт и импорт">
+      <button class="icon-button" id="openDataTools" type="button" aria-label="Журнал: перенос и офлайн-загрузка" title="Журнал и офлайн">
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3"/></svg>
       </button>
     </div>
@@ -27,7 +28,7 @@
     <div class="hero shell" id="top">
       <div class="hero__copy">
         <p class="eyebrow" id="editionLabel">Личная экспедиция · 2026</p>
-        <h1>Море, камень<br><i>и один хороший день.</i></h1>
+        <h1>Ваш день<br><i>на западном Крите.</i></h1>
         <p class="hero__intro" id="guideIntro">Проверенные места, честная практика и маршруты, из которых легко выбрать день по погоде и настроению.</p>
       </div>
       <div class="compass" aria-hidden="true"><span>N</span><b>✶</b><small>35.529° N<br>23.822° E</small></div>
@@ -44,6 +45,7 @@
   <main>
     <div class="sticky-nav-wrap">
       <nav class="section-tabs shell" aria-label="Разделы путеводителя">
+        <button class="section-tab plan-tab" type="button" data-view="plan">Мой план <span id="myPlanCount">0</span></button>
         <button class="section-tab is-active" type="button" data-view="places" aria-current="page">Места <span id="placesTabCount">0</span></button>
         <button class="section-tab" type="button" data-view="food">Еда <span id="foodTabCount">0</span></button>
         <button class="section-tab" type="button" data-view="events">События <span id="eventsTabCount">0</span></button>
@@ -60,6 +62,7 @@
         <p class="result-count" id="resultCount" aria-live="polite">0 вариантов</p>
       </div>
 
+      <div id="planPanel" hidden></div>
       <div class="toolbar" role="search">
         <label class="search-box">
           <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
@@ -71,7 +74,7 @@
         </button>
         <label class="sort-box"><span class="sr-only">Сортировка</span><select id="sortSelect">
           <option value="recommended">Сначала рекомендуемые</option>
-          <option value="nearby">Сначала ближние</option>
+          <option value="nearby">Ближе к Тавронитису</option>
           <option value="name">По названию</option>
           <option value="unvisited">Сначала новые</option>
         </select></label>
@@ -81,7 +84,7 @@
         <div class="filter-grid">
           <label>Категория<select id="categoryFilter"><option value="">Все категории</option></select></label>
           <label>Приоритет<select id="priorityFilter"><option value="">Любой</option><option value="1">Главное</option><option value="2">Сильный вариант</option><option value="3">По пути</option></select></label>
-          <label>До места<select id="driveFilter"><option value="">Любое время</option><option value="30">до 30 минут</option><option value="60">до 1 часа</option><option value="90">до 1,5 часов</option><option value="120">до 2 часов</option></select></label>
+          <label id="driveField">До места<select id="driveFilter"><option value="">Любое время</option><option value="30">до 30 минут</option><option value="60">до 1 часа</option><option value="90">до 1,5 часов</option><option value="120">до 2 часов</option></select></label>
           <label id="difficultyField"><span id="difficultyLabel">Сложность</span><select id="difficultyFilter"><option value="">Любая</option></select></label>
           <label>Тег<select id="tagFilter"><option value="">Любой</option></select></label>
         </div>
@@ -92,6 +95,7 @@
         </div>
       </div>
 
+      <label class="event-date-filter" id="eventDateField" hidden>Дата события<select id="eventDateFilter"><option value="">Все даты</option></select></label>
       <div class="active-chips" id="activeChips" aria-label="Активные фильтры"></div>
       <div class="card-grid" id="cardGrid"></div>
 
@@ -116,8 +120,9 @@
       <button class="dialog-close" data-close-dialog type="button" aria-label="Закрыть">×</button>
       <p class="eyebrow">Перед выездом</p>
       <h2 id="checklistTitle">Утренний чек-лист</h2>
-      <p>Две минуты сейчас могут спасти целый день на дороге.</p>
+      <p id="checklistDate"></p><p>Галочки действуют только сегодня по времени Крита. Открывайте источники перед каждым выездом.</p>
       <div class="morning-list" id="morningList"></div>
+      <details class="preparation-list"><summary>Что подготовить до отпуска</summary><ul id="preparationList"></ul></details>
       <div class="dialog-actions"><button class="text-button" id="resetChecklist" type="button">Сбросить отметки</button><button class="button button--sea" data-close-dialog type="button">Готово</button></div>
     </div>
   </dialog>
@@ -126,14 +131,20 @@
     <div class="utility-sheet">
       <button class="dialog-close" data-close-dialog type="button" aria-label="Закрыть">×</button>
       <p class="eyebrow">Ваши отметки</p>
-      <h2 id="dataTitle">Перенести журнал</h2>
+      <h2 id="dataTitle">Журнал и офлайн</h2>
       <p>Скачайте статусы, заметки и чек-лист или восстановите их на другом устройстве.</p>
       <div class="data-actions">
-        <button class="button button--sea" id="exportData" type="button">Скачать JSON</button>
-        <label class="button button--outline" for="importFile">Выбрать JSON</label>
+        <button class="button button--sea" id="exportData" type="button">Скачать журнал</button>
+        <label class="button button--outline" for="importFile">Загрузить журнал</label>
         <input class="sr-only" id="importFile" type="file" accept="application/json,.json">
       </div>
       <p class="form-status" id="importStatus" aria-live="polite"></p>
+      <div id="importPreview" hidden>
+        <p>Объединить — сохранить текущие записи при совпадении. Заменить — восстановить файл целиком. Перед изменением будет сохранена резервная копия.</p>
+        <div class="data-actions"><button class="button button--sea" id="mergeImport">Объединить</button><button class="button button--outline" id="replaceImport">Заменить журнал</button><button class="text-button" id="cancelImport">Отмена</button></div>
+      </div>
+      <button class="text-button" id="downloadBackup" hidden>Скачать копию до последнего импорта</button>
+      <section class="detail-section"><h3>Взять путеводитель с собой</h3><p>Скачайте все тексты и фотографии по Wi-Fi. Личные планы остаются на этом устройстве; для переноса используйте журнал выше.</p><button class="button button--sea" id="downloadOffline">Скачать для работы без сети</button><p id="offlineStatus" role="status" aria-live="polite">Готовность офлайн-копии ещё не проверена.</p></section>
     </div>
   </dialog>
 
@@ -145,6 +156,12 @@
 
   <script src="./data/guide-data.js"></script>
   <script src="./data/media-data.js"></script>
+  <script src="./data/travel-details.js"></script>
+  <script src="./data/offline-assets.js"></script>
+  <script src="./scripts/routes.js"></script>
+  <script src="./scripts/trip-state.js"></script>
+  <script src="./scripts/planner.js"></script>
+  <script src="./scripts/offline.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>

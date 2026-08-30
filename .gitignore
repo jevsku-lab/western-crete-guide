@@ -5,3 +5,5 @@ artifacts/
 Thumbs.db
 *.log
 western-crete-journal-*.json
+
+.site/

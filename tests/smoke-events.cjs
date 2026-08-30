@@ -51,6 +51,7 @@ function assert(condition, message) {
   assert(await page.locator("#detailContent .source-list a").count() >= 2, "В событии должны быть проверенные источники");
   await page.locator('#detailContent [data-set-status="planned"]').click();
   await page.locator("#closeDetail").click();
+  await page.waitForFunction(() => !location.hash.startsWith("#item="));
   assert(await page.locator("#plannedCount").textContent() === "1", "Статус события должен учитываться в плане");
 
   await page.reload({ waitUntil: "networkidle" });
@@ -81,5 +82,5 @@ function assert(condition, message) {
   console.log("events smoke: ok");
 })().catch((error) => {
   console.error(error.stack || error);
-  process.exitCode = 1;
+  process.exit(1);
 });
